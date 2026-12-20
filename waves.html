@@ -1,197 +1,194 @@
-<!DOCTYPE html>
-<html lang="zh">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>新起点，在海大起航</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隔着一层 — One Layer Apart / P. Orlando</title>
 <style>
-body{margin:0;padding:0;background:#000;color:#fff;font-family:monospace;overflow:hidden;}
-.container{display:flex;height:100vh;}
-.wave-canvas{flex:1;touch-action:manipulation;}
-.text-panel{width:320px;padding:50px 30px;display:flex;flex-direction:column;justify-content:center;}
-h1{font-size:36px;margin:8px 0;color:#e0f7ff;}
-.en-title{font-size:18px;opacity:0.8;margin-bottom:40px;color:#a0d6ff;}
-.quote{font-size:15px;line-height:1.8;opacity:0.85;margin-bottom:25px;color:#c4e0ff;}
-.credit{font-size:13px;opacity:0.6;}
-.graphic-container{position:absolute;top:0;left:20px;z-index:10;pointer-events:none;}
-.illustration{max-width:200px;max-height:200px;opacity:0.9;}
-.slogan{margin-top:10px;text-align:left;}
-.chinese-slogan{font-size:50px;font-weight:bold;color:#e0f7ff;margin:5px 0 0 40px;}
-.english-slogan{font-size:14px;color:#a0d6ff;font-family:monospace;margin-left:40px;}
-.tip{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:13px;color:#a0d6ff;opacity:0.45;pointer-events:none;font-family:monospace;z-index:5;}
-@media(max-width:768px){
-.graphic-container{top:10px;left:10px;}
-.illustration{max-width:150px;max-height:150px;}
-.chinese-slogan{font-size:24px;margin-left:15px;}
-.english-slogan{font-size:10px;margin-left:15px;}
-.text-panel{width:180px;padding:20px 15px;}
-h1{font-size:20px;}
-.en-title{font-size:12px;}
-.quote{font-size:10px;}
-.tip{font-size:11px;bottom:15px;}
-}
-</style>
-</head>
-<body>
-<div class="container">
-<div class="graphic-container">
-<img src="Logo.png" alt="logo" class="illustration">
-<div class="slogan">
-<div class="chinese-slogan">向海起航</div>
-<div class="english-slogan">Sail For dreams</div>
-</div>
-</div>
-<canvas class="wave-canvas" id="waveCanvas"></canvas>
-<div class="text-panel">
-<h1>数字海浪</h1>
-<div class="en-title">DIGITAL OCEAN WAVE</div>
-<div class="quote">I was set free.<br>I dissolved in the sea.<br>Became white sails and flying spray.</div>
-<div class="credit">TouchDesigner 动态海报复刻</div>
-</div>
-</div>
-<div class="tip">请点击浪花 💧</div>
+*{box-sizing:border-box}body{background:#020202;color:white;margin:0;font:14px Menlo,"PingFang SC",sans-serif;--p:#ff267c}button{font:inherit;cursor:pointer;background:none;color:inherit;border:0;padding:10px}button:hover,button:focus-visible{color:var(--p)}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{position:fixed;left:3vw;right:3vw;z-index:5;height:9vh;min-height:52px;background:#020202}header{top:0;border-bottom:1px solid #363636}footer{bottom:0;border-top:1px solid #363636}b{color:var(--p)}#home{font-weight:bold;letter-spacing:1px}#home b{font-size:24px;vertical-align:middle}section{position:fixed;inset:max(9vh,52px) 0;overflow:hidden}section:not(.on){display:none!important}img{display:block;user-select:none;-webkit-user-drag:none}#hero{background:black;cursor:crosshair;touch-action:none;--x:66%;--y:37%}#hero>img{position:absolute;pointer-events:none}#left{width:56%;bottom:-2%;left:0;mix-blend-mode:screen;mask-image:linear-gradient(transparent,#000 22%,#000 91%,transparent)}#right{width:64%;right:0;top:-7%;mask-image:linear-gradient(transparent,#000 18%,#000 92%,transparent)}#lens{width:100%;height:100%;object-fit:cover;clip-path:circle(min(10vw,15vh) at var(--x) var(--y));opacity:.93}#name{width:min(60vw,96vh);top:46%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(4px 4px #000);animation:shift 6s infinite}#eng{width:min(26vw,44vh);top:calc(46% + min(8vw,13vh));left:50%;transform:translateX(-50%)}@keyframes shift{0%,93%,96%,100%{margin:0}94%{margin:2px 0 0 -11px;filter:drop-shadow(16px 0 #ff267c)}95%{margin-left:8px}}.stamp,.caption{position:absolute;line-height:1.9;letter-spacing:1px}.stamp{top:5%;left:3%;font-size:12px}.caption{right:3%;bottom:6%;text-align:right}.primary{background:var(--p);color:black;font-weight:700;padding:13px 24px}.primary:hover{color:black;background:white}#read{position:absolute;right:3%;bottom:15%;font-size:17px}#book,#film{display:flex;align-items:center;justify-content:center;touch-action:none}#spread{width:100%;height:94%;display:flex;align-items:center;justify-content:center;cursor:zoom-in;transform-origin:center;will-change:transform}#spread img{max-width:94%;max-height:100%;object-fit:contain;box-shadow:0 0 0 1px #252525}#spread.pair img{max-width:47%}#spread.pair:after{content:'';position:absolute;left:50%;height:100%;width:1px;background:#fff2}#grid{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:20px;padding:28px 3vw;align-content:start}#grid button{text-align:left;font-size:12px}#grid img{width:100%;height:210px;object-fit:contain;background:#131313;margin-bottom:10px}#grid button:hover{outline:1px solid var(--p)}video{width:100%;height:100%;object-fit:contain}#film{touch-action:auto}#strip{overflow:auto;white-space:nowrap}#strip button{padding:8px}#strip button:first-letter{color:var(--p)}input{accent-color:var(--p);width:min(28vw,360px)}#page{color:var(--p)}button:disabled{opacity:.3}#foot{white-space:nowrap}#tip{font-size:12px;color:#ccc}
+@media(max-width:720px){body{font-size:12px}nav{gap:2px}button{padding:7px}.wide,#tip{display:none}#name{width:94vw}#eng{width:58vw;top:calc(46% + 14vw)}#left{width:100%;bottom:9%}#right{width:112%;top:8%}#lens{clip-path:circle(17vw at var(--x) var(--y))}.stamp{top:2%}.caption{bottom:2%}#read{bottom:11%;font-size:14px;padding:11px 15px}#grid{grid-template-columns:repeat(2,1fr);gap:8px}#grid img{height:175px}footer{gap:3px}input{width:20vw}#foot{font-size:11px}#strip{display:flex;justify-content:space-between;width:100%}#strip button{padding:6px}#home{letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){#name{animation:none}}
 
+:root{color-scheme:dark}button:focus-visible{outline:2px solid var(--p);outline-offset:-2px}button{transition:color .15s,background .15s}header nav button[aria-current=true]{color:var(--p)}
+#hero{--x:72%;--y:30%;--r:min(10vw,15vh)}
+#left,#right{transition:transform .34s ease-out}
+#lens{clip-path:circle(var(--r) at var(--x) var(--y));opacity:1}
+#lensRing{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2 + 12px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #fffc;border-radius:50%;pointer-events:none}
+#lensRing:after,#lensRing:before{position:absolute;background:var(--p);content:"";width:9px;height:9px;top:49%;left:-4px}#lensRing:before{left:auto;right:-4px}
+#hero .stamp,#hero .caption{pointer-events:none;text-shadow:0 1px 4px #000}
+#hero .stamp{border-left:2px solid var(--p);padding-left:14px}
+#hero .caption{bottom:4%;font-size:13px}
+#read{bottom:calc(4% + 68px);z-index:2}
+#peek{position:absolute;left:3%;bottom:5%;background:#050505e6;border:1px solid #ffffff4f;text-align:left;line-height:1.6;padding:11px 16px;font-size:13px}
+#peek small{color:#ccc;display:block;font-size:11px;margin-bottom:2px}
+#strip button{border-bottom:2px solid transparent;padding:10px 12px}
+#strip button:hover{border-color:var(--c);color:white}
+#strip i{font-style:normal;color:var(--c);margin-right:9px;font-size:13px}
+#grid{display:block;padding:0 4vw 8vh;scroll-behavior:smooth}
+.cluster{padding:32px 0 24px;border-bottom:1px solid #333}
+.cluster h2{font-size:clamp(19px,2vw,32px);margin:0;display:flex;align-items:baseline;gap:16px}
+.cluster h2 i{font:normal 15px Menlo;color:var(--c)}
+.cluster h2 small{font:13px Menlo;color:#999}
+.cluster p{color:#c9c9c9;font-size:15px;line-height:1.8;margin:12px 0 22px}
+.thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+#grid .thumbs button{padding:0 0 7px;line-height:1.5;color:#adadad}
+#grid .thumbs button:hover{color:white;outline:1px solid var(--c)}
+#grid .thumbs img{height:auto;aspect-ratio:210/297;object-fit:contain;border:1px solid #272727}
+#grid .thumbs button:first-child:nth-last-child(4) img{background:#111}
+#grid .bind .thumbs{grid-template-columns:4fr 1fr 1fr 1fr}#grid .bind img{height:23vh;aspect-ratio:auto}
+#grid .bind button{width:100%}
+#film{background:black}#film video{max-width:100%}
+#scenes{overflow:auto;scrollbar-width:none}
+#scenes button{border-left:2px solid #404040;color:#bbb;font-size:12px}
+#scenes .now{border-color:var(--p);color:white;background:#211219}
+#jump{color:var(--p);font-weight:bold}
+#book{background:radial-gradient(ellipse,#242424,#080808 75%)}
+#spread img{width:auto;height:auto;flex:none}
+#spread.pair:after{display:none}
+#chname{border-left:2px solid var(--p);text-align:left;max-width:20vw}
+#binding{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3vh;background:radial-gradient(ellipse,#292929,#040404 80%)}
+#binding h2{font-size:clamp(17px,1.8vw,27px);font-weight:500;margin:0}
+#case{position:relative;width:min(90vw,108vh);aspect-ratio:630/297;overflow:hidden;touch-action:none;cursor:ew-resize;background:#0a0a0a;box-shadow:0 15px 60px #0009}
+#case img{height:100%;object-fit:fill;pointer-events:none}
+#boards{display:flex;height:100%;width:100%}
+#jacket{pointer-events:none;position:absolute;inset:0;width:100%;opacity:.79}
+#rail{position:absolute;top:0;bottom:0;width:2px;background:var(--p);pointer-events:none}
+#rail:after{content:"↔";position:absolute;top:50%;left:0;background:var(--p);color:black;transform:translate(-50%,-50%);padding:6px;font-size:18px}
+#binding p{margin:0;color:#ccc;font-size:13px;line-height:1.7;text-align:center}
+#binding label{display:flex;align-items:center;gap:14px}
+#binding input{width:min(42vw,360px)}
+#foot{gap:8px}#foot nav{scrollbar-width:none}
+#foot nav button{white-space:nowrap}
+@media(max-width:1000px){.thumbs{grid-template-columns:repeat(4,1fr)}#tip{display:none}#scenes button{font-size:11px;padding:8px}#foot .wide{display:none}#strip{gap:3px}}
+@media(max-width:720px){
+#hero{--r:17vw;--x:65%;--y:29%}
+#peek{bottom:auto;top:2%;right:3%;left:auto;font-size:11px;padding:5px 8px}
+#peek small{font-size:10px}#hero .stamp{font-size:10px;padding-left:7px}
+#hero .caption{font-size:11px}#read{bottom:calc(4% + 49px)}
+#strip button{font-size:12px;padding:6px 5px}#strip i{display:block;margin:0 0 3px;font-size:10px}
+#grid .thumbs{grid-template-columns:repeat(3,1fr);gap:9px}
+#grid .bind .thumbs{grid-template-columns:repeat(3,1fr)}#grid .bind button:first-child{grid-column:1/-1}
+#grid .bind img{height:17vh}.cluster p{font-size:13px}
+#chname{max-width:20vw;overflow:hidden;text-overflow:ellipsis;padding:5px}
+#foot{gap:1px}#foot nav{gap:2px;overflow:auto}#foot button{padding:7px 5px}
+#foot input{width:17vw}#scenes{max-width:52vw}#binding p{max-width:88vw}
+#grid .cluster h2{gap:9px}#grid .cluster h2 small{font-size:10px}
+}
+@media(max-height:510px){#hero .caption,#peek,#binding p{display:none}#read{bottom:4%;padding:10px;font-size:13px}#case{width:94vh}#binding h2{display:none}}
+@media(max-width:1280px){#foot .wide{display:none}}#hero #left{pointer-events:none}#book #spread.pair img{max-width:47%;height:auto;max-height:100%}#scenes{justify-content:flex-start}#foot nav{justify-content:flex-start}#scenes button.now{color:white}#scenes button:hover{color:var(--p)}</style>
+<header><button id="home" onclick="show('hero')"><b>✳</b> 隔着一层 <span class="wide"> / OLA.26</span></button><nav><button onclick="show('grid')">▦ 索引</button><button onclick="show('binding')">装帧</button><button onclick="show('film')">▶ 短片</button></nav></header>
+<section id="hero" class="on"><img id="right"><img id="left"><img id="lens"><div id="lensRing"></div><img id="name" alt="隔着一层"><img id="eng" alt="ONE LAYER APART"><button id="peek" onclick="openPage(layers[layer][0])"></button><div class="stamp">P. ORLANDO　/　2026<br>ZHANJIANG　<b>✛</b>　湛江</div><button class="primary" id="read" onclick="openPage(0)">翻开书页　</button><div class="caption">湛江地域生活中的归属关系与人口流动<br><b>移动探看　·　点击画面换层</b></div></section>
+<section id="binding"><h2>隔着硫酸纸，看看封面</h2><div id="case"><div id="boards"></div><img id="jacket" alt="硫酸纸函套"><div id="rail"></div></div><label>裸封<input id="amount" aria-label="函套覆盖范围" type="range" min="0" max="100" value="52">覆套</label><p>左右拖动，查看函套叠在封面上的效果。<br>展开尺寸 630 × 297 mm　／　透明度为屏幕模拟</p></section><section id="book"><div id="spread"></div></section><section id="grid"></section><section id="film"><video controls playsinline id="v"></video></section><footer id="foot"></footer>
 <script>
-const canvas=document.getElementById("waveCanvas");
-const ctx=canvas.getContext("2d");
-let w,h,time=0;
-const clickEvents=[];
+const $=id=>document.getElementById(id),A=["ola26-6f18/p0.jpg", "ola26-6f18/p1.jpg", "ola26-6f18/p2.jpg", "ola26-6f18/p3.jpg", "ola26-6f18/p4.jpg", "ola26-6f18/p5.jpg", "ola26-6f18/p6.jpg", "ola26-6f18/p7.jpg", "ola26-6f18/p8.jpg", "ola26-6f18/p9.jpg", "ola26-6f18/p10.jpg", "ola26-6f18/p11.jpg", "ola26-6f18/p12.jpg", "ola26-6f18/p13.jpg", "ola26-6f18/p14.jpg", "ola26-6f18/p15.jpg", "ola26-6f18/p16.jpg", "ola26-6f18/p17.jpg", "ola26-6f18/p18.jpg", "ola26-6f18/p19.jpg", "ola26-6f18/p20.jpg", "ola26-6f18/p21.jpg", "ola26-6f18/p22.jpg", "ola26-6f18/p23.jpg", "ola26-6f18/p24.jpg", "ola26-6f18/p25.jpg", "ola26-6f18/p26.jpg", "ola26-6f18/p27.jpg", "ola26-6f18/p28.jpg", "ola26-6f18/p29.jpg", "ola26-6f18/p30.jpg", "ola26-6f18/p31.jpg", "ola26-6f18/p32.jpg", "ola26-6f18/p33.jpg", "ola26-6f18/p34.jpg", "ola26-6f18/p35.jpg", "ola26-6f18/p36.jpg", "ola26-6f18/p37.jpg", "ola26-6f18/p38.jpg", "ola26-6f18/p39.jpg", "ola26-6f18/p40.png", "ola26-6f18/p41.png", "ola26-6f18/p42.jpg", "ola26-6f18/p43.jpg"],movie='ola26-6f18/film.mp4?v=2',chapters=[[7,'序言'],[9,'召回'],[13,'离开'],[21,'支撑'],[27,'透叠'],[31,'尾声']],labels=['硫酸纸函套','勒口 A','勒口 B','书脊']
+let cur=0,view='hero',scale=1,dx=0,dy=0,layer=0,start=null,small=()=>innerWidth<=720,pair=()=>!small()&&cur>0&&cur<35
+for(let [i,id] of ['name','eng','left','right'].entries())$(id).src=A[40+i]
 
-let tiltX=0,tiltY=0;
-let smoothTiltX=0,smoothTiltY=0;
-let motionEnabled=false;
-
-function startMotion(){
-if(motionEnabled) return;
-motionEnabled=true;
-if(window.DeviceOrientationEvent){
-window.addEventListener("deviceorientation",e=>{
-tiltX=e.gamma||0;
-tiltY=e.beta||0;
-},true);
+const groups=[
+[0,'封面与扉页','ONE LAYER APART','湛江地域生活中的归属关系与人口流动','#ff267c'],
+[7,'序言','PROLOGUE','身体抵达了另一座城市，生活却没有完全迁移。','#909bff'],
+[9,'召回','THE CALL','年例不只是对过去的纪念，也是家乡向离开者发出的一次邀请。','#ff4382'],
+[13,'离开','DEPARTURE','从北移的入口，到另一座城市的入口。','#57db83'],
+[21,'支撑','THE SUPPORT','一楼有人住。二楼偶尔打开。三楼还没有装窗。','#ffd83d'],
+[27,'透叠','OVERLAPPING','数字之外，两个地方怎样重叠，又在哪里错开？','#47cdff'],
+[31,'尾声','EPILOGUE','那天挂断电话之前，母亲又问：下次什么时候回来？','#ff9b78'],
+[33,'封底与衬页','ENDPAPERS','一座房子，一段楼梯，一面墙。','#aaa'],
+[36,'装帧印件','BINDING','硫酸纸函套、两面勒口与书脊。','#ff267c']]
+const group=i=>groups.filter(g=>i>=g[0]).at(-1),num=i=>String(i).padStart(2,'0')
+const layers=[[13,'向北移动'],[23,'窗与墙'],[18,'空椅子'],[26,'年例'],[4,'红胶凳'],[19,'只字片语'],[15,'另一座城市']]
+const scenes=[[0,'片名',0],[4,'街巷',7],[7.22,'物件',17],[15.77,'离开',13],[20,'通话',19],[22,'年例',25],[34,'尾声',31]]
+const label=i=>i>=36?labels[i-36]:i===0?'封面':i===35?'封底':num(i+1)
+let sceneIndex=-1,from='hero'
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+function swap(n){
+ layer=(n+layers.length)%layers.length
+ $('lens').src=A[layers[layer][0]]
+ $('peek').innerHTML='<small>LAYER '+num(layer+1)+' / 07</small>'+layers[layer][1]+'　'
+ if(!reduced)$('lens').animate([{opacity:.25},{opacity:1}],180)
 }
+swap(0)
+$('hero').onpointermove=e=>{
+ if(e.target.closest('button'))return
+ let r=$('hero').getBoundingClientRect(),x=e.clientX/r.width-.5,y=(e.clientY-r.top)/r.height-.5
+ $('hero').style.setProperty('--x',e.clientX+'px');$('hero').style.setProperty('--y',(e.clientY-r.top)+'px')
+ if(!reduced){$('right').style.transform='translate('+(-18*x)+'px,'+(-16*y)+'px)';$('left').style.transform='translate('+(23*x)+'px,'+(15*y)+'px)'}
 }
-document.body.addEventListener("touchstart",startMotion,{once:true});
-document.body.addEventListener("click",startMotion,{once:true});
-
-function resizeCanvas(){
-w=canvas.width=canvas.parentElement.clientWidth;
-h=canvas.height=canvas.parentElement.clientHeight;
+$('hero').onclick=e=>{if(!e.target.closest('button'))swap(layer+1)}
+function grid(){
+ if($('grid').children.length)return
+ groups.forEach(([start,title,en,copy,color],j)=>{
+ let part=document.createElement('article');part.className='cluster'+(j===8?' bind':'');part.id='part'+start
+ part.style.setProperty('--c',color);part.innerHTML='<h2><i>'+num(j)+'</i>'+title+'<small>'+en+'</small></h2><p>'+copy+'</p><div class="thumbs"></div>'
+ for(let i=start;i<(groups[j+1]?.[0]??40);i++){
+ let btn=document.createElement('button'),image=new Image();image.loading='lazy';image.decoding='async';image.src=A[i];image.alt=''
+ btn.append(image,label(i));btn.onclick=()=>openPage(i);part.lastElementChild.append(btn)
+ }
+ $('grid').append(part)
+ })
 }
-resizeCanvas();
-window.addEventListener("resize",resizeCanvas);
-
-canvas.addEventListener("click",e=>{
-const rect=canvas.getBoundingClientRect();
-clickEvents.push({x:e.clientX-rect.left,y:e.clientY-rect.top,s:Date.now()});
-});
-canvas.addEventListener("touchstart",e=>{
-e.preventDefault();
-const rect=canvas.getBoundingClientRect();
-const t=e.touches[0];
-clickEvents.push({x:t.clientX-rect.left,y:t.clientY-rect.top,s:Date.now()});
-},{passive:false});
-
-const waveCount=18;
-const waves=[];
-const chars=["0","1","•","—","=","0","1"];
-const colors=[];
-for(let i=0;i<waveCount;i++){
-let op=0.12+(i/waveCount)*0.35;
-let r=90+i*4,g=190+i*3;
-colors.push(`rgba(${r},${g},255,${op})`);
+function cover(v){
+ v=Math.max(0,Math.min(100,v));$('amount').value=v
+ $('jacket').style.clipPath='inset(0 '+(100-v)+'% 0 0)';$('rail').style.left=v+'%'
 }
-for(let i=0;i<waveCount;i++){
-waves.push({
-baseY:h*0.88-i*18,
-amp:12+i*2.5,
-phase:Math.random()*4,
-color:colors[waveCount-1-i]
-});
+function binding(){
+ if($('boards').children.length)return
+ for(let [i,w] of [[37,100],[35,210],[39,10],[0,210],[38,100]]){
+ let pic=new Image();pic.src=A[i];pic.alt=label(i);pic.style.width=(w/630*100)+'%';$('boards').append(pic)
+ }
+ $('jacket').src=A[36];cover(52)
 }
-
-// 放慢：总时长 4.2秒
-const DURATION = 4.2;
-const MAX_RADIUS = 320;
-
-function draw(){
-time+=0.012;
-ctx.fillStyle="rgba(0,10,22,0.06)";
-ctx.fillRect(0,0,w,h);
-const now=Date.now();
-
-smoothTiltX+=(tiltX-smoothTiltX)*0.12;
-smoothTiltY+=(tiltY-smoothTiltY)*0.12;
-
-for(let wave of waves){
-ctx.fillStyle=wave.color;
-ctx.font="11px monospace";
-for(let x=0;x<w;x+=6){
-let offX=smoothTiltX*2.5;
-let offY=smoothTiltY*1.2;
-let y=wave.baseY
-+Math.sin(x*0.008+wave.phase+offX*0.02)*Math.sin(time*0.8)*wave.amp
-+offY*1.5;
-
-let show=true;
-
-for(let i=clickEvents.length-1;i>=0;i--){
-let ev=clickEvents[i];
-let dt=(now-ev.s)/1000;
-if(dt>DURATION){
-clickEvents.splice(i,1);
-continue;
+$('amount').oninput=e=>cover(+e.target.value)
+function drag(e){let r=$('case').getBoundingClientRect();cover((e.clientX-r.left)/r.width*100)}
+$('case').onpointerdown=e=>{$('case').setPointerCapture(e.pointerId);drag(e)}
+$('case').onpointermove=e=>{if($('case').hasPointerCapture(e.pointerId))drag(e)}
+function movieSrc(){return movie}
+function markScene(){
+ if(view!=='film')return
+ let t=$('v').currentTime,idx=scenes.filter(([s])=>t>=s).length-1
+ if(idx<0||idx===sceneIndex)return
+ sceneIndex=idx
+ let b=$('scenes').children[idx]
+ for(let el of $('scenes').children)el.classList.toggle('now',el===b)
+ b.scrollIntoView({block:'nearest',inline:'nearest'})
+ $('jump').textContent='看书页 '+label(scenes[idx][2])+' '
 }
-
-let t = dt / DURATION;
-let radius;
-// 前半慢速扩散，后半慢速回缩到0
-if(t <= 0.5){
-  let k = t / 0.5;
-  radius = MAX_RADIUS * k;
-}else{
-  let k = (t - 0.5) / 0.5;
-  let ease = 1 - k*k;
-  radius = MAX_RADIUS * ease;
+$('v').ontimeupdate=markScene
+function seek(i){$('v').currentTime=scenes[i][0];markScene();$('v').play().catch(()=>{})}
+function show(id){
+ const was=view
+ if(id==='book'&&was!=='book')from=was
+ $('v').pause();view=id;document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id))
+ document.querySelectorAll('header nav button').forEach((b,i)=>b.setAttribute('aria-current',String(id===['grid','binding','film'][i])))
+ let h='<button onclick="show(\'hero\')">首页</button>'
+ if(id==='hero')h='<nav id="strip">'+chapters.map(([n,t],i)=>'<button style="--c:'+groups[i+1][4]+'" onclick="openPage('+n+')"><i>'+num(i+1)+'</i>'+t+'</button>').join('')+'</nav><span class="wide">210 × 297 MM　/　36 P</span>'
+ if(id==='grid'){
+ grid();h+='<nav>'+groups.slice(1,7).map(([n,t])=>'<button onclick="scrollToPart('+n+')">'+t+'</button>').join('')+'</nav><span class="wide">36 页　+　4 件装帧印件</span>'
+ if(was==='book')scrollToPart(group(cur)[0])
+ }
+ if(id==='binding'){
+ binding();h+='<nav>'+labels.map((t,i)=>'<button onclick="openPage('+(36+i)+')">'+t+'</button>').join('')+'</nav><span class="wide">210 × 297 MM</span>'
+ }
+ if(id==='film'){
+ if(!$('v').src)$('v').src=movieSrc()
+ sceneIndex=-1
+ h+='<span class="wide">隔着一层　00:40</span><nav id="scenes">'+scenes.map(([s,t],i)=>'<button onclick="seek('+i+')"><span class="wide">'+num(Math.floor(s))+'　</span>'+t+'</button>').join('')+'</nav><button id="jump" onclick="openPage(scenes[sceneIndex][2])"></button>'
+ }
+ $('foot').innerHTML=h
+ if(id==='film'){markScene();if(was!=='book')$('v').play().catch(()=>{})}
 }
-let decay = 1.0 - t;
-let rippleInt = decay;
-
-let dx=x-ev.x, dy=y-ev.y;
-let dist=Math.hypot(dx,dy);
-let ring=radius;
-let width=50;
-
-if(Math.abs(dist-ring)<width){
-let a=1-Math.abs(dist-ring)/width;
-y -= Math.sin((dist-ring)*0.25)*a*wave.amp*0.7*rippleInt;
+function scrollToPart(n){$('grid').scrollTop=$('part'+n).offsetTop}
+function transform(){let r=$('book').getBoundingClientRect();dx=Math.max(-r.width*(scale-1)/2,Math.min(dx,r.width*(scale-1)/2));dy=Math.max(-r.height*(scale-1)/2,Math.min(dy,r.height*(scale-1)/2));$('spread').style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')';$('spread').style.cursor=scale===1?'zoom-in':'grab';$('zoom').textContent=scale===1?'＋ 放大':'复原'}
+function zoom(z,x=innerWidth/2,y=innerHeight/2){z=Math.max(1,Math.min(5,z));dx=(dx+innerWidth/2-x)*z/scale+x-innerWidth/2;dy=(dy+innerHeight/2-y)*z/scale+y-innerHeight/2;scale=z;transform()}
+function openPage(n){
+ cur=Math.min(39,Math.max(0,+n));if(pair()&&cur%2===0)cur--
+ show('book');let s=$('spread');s.replaceChildren();s.className=pair()?'pair':''
+ for(let i=cur;i<=cur+Number(pair());i++){let im=new Image();im.src=A[i];im.alt=label(i);s.append(im)}
+ $('foot').innerHTML='<button onclick="show(from)">'+({grid:'索引',film:'短片',binding:'装帧',hero:'首页'}[from])+'</button><button id="chname" onclick="show(\'grid\')">'+group(cur)[1]+' ⌄</button><span id="tip">滑动翻页　/　点按放大</span><nav><button onclick="step(-1)" '+(!cur?'disabled':'')+'>◀</button><span id="page">'+label(cur)+(pair()?'–'+label(cur+1):'')+'</span><input aria-label="页码" type="range" min="0" max="39" value="'+cur+'" onchange="openPage(this.value)"><button onclick="step(1)" '+(cur===39?'disabled':'')+'>▶</button></nav><button id="zoom" onclick="zoom(scale===1?2.5:1)"></button>'
+ zoom(1);if(!reduced)s.animate([{opacity:.2,marginLeft:'3vw'},{opacity:1,marginLeft:'0'}],190)
 }
-if(dist < ring*0.85 && ring>0){
-  show=false;
-}
-}
-if(!show) continue;
-
-let noiseFade=0.4+Math.random()*0.6;
-let baseCol=wave.color.replace(/[\d.]+\)$/,noiseFade+")");
-ctx.fillStyle=baseCol;
-let c=chars[Math.floor(Math.random()*chars.length)];
-ctx.fillText(c,x,y);
-
-for(let i=1;i<=6;i++){
-let py=y+i*10;
-let a=0.25/(i*0.8)*noiseFade;
-let sz=10-i*1.2;
-if(sz<3) break;
-ctx.font=sz+"px monospace";
-ctx.fillStyle=wave.color.replace(/[\d.]+\)$/,a+")");
-ctx.fillText(c,x,py);
-}
-}
-}
-requestAnimationFrame(draw);
-}
-draw();
-</script>
-</body>
-</html>
+function step(d){openPage(cur+(d>0&&pair()?2:d))}
+let book=$('book')
+book.onpointerdown=e=>{book.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,dx,dy]}
+book.onpointermove=e=>{if(start&&scale>1){dx=start[2]+e.clientX-start[0];dy=start[3]+e.clientY-start[1];transform()}}
+book.onpointercancel=()=>start=null
+book.onpointerup=e=>{if(!start)return;let x=e.clientX-start[0],y=e.clientY-start[1];start=null;if(Math.hypot(x,y)<8)zoom(scale===1?2.5:1,e.clientX,e.clientY);else if(scale===1&&Math.abs(x)>35)step(x<0?1:-1)}
+book.onwheel=e=>{e.preventDefault();zoom(scale*Math.exp(-e.deltaY*.002),e.clientX,e.clientY)}
+window.onkeydown=e=>{if(e.key==='Escape')return scale>1&&view==='book'?zoom(1):show(view==='book'?from:'hero');if(view==='film'||e.target.tagName==='INPUT')return;if(view==='hero'&&['ArrowLeft','ArrowRight'].includes(e.key))return swap(e.key==='ArrowRight'?layer+1:layer-1);if(view!=='book')return;if(['ArrowLeft','ArrowRight'].includes(e.key))view==='book'?step(e.key==='ArrowLeft'?-1:1):openPage(0)}
+window.onresize=()=>{if(view==='book')openPage(cur)}
+show('hero')
+</script></html>
