@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>隔着一层 · 无法对齐的两个地方</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080808;color:#f7f4eb;font:16px Arial,"PingFang SC",sans-serif}main{height:100svh;min-height:560px;position:relative;overflow:hidden;user-select:none;touch-action:pan-y}header,footer,.r{display:flex;align-items:center;justify-content:space-between}header,footer{position:absolute;left:5%;width:90%;font:14px monospace;z-index:4}header{top:4%;border-bottom:1px solid #444;padding-bottom:16px}footer{bottom:4%;border-top:1px solid #444;padding-top:16px}button,a{font:inherit;color:inherit;background:none;border:none;padding:6px 0;cursor:pointer;text-decoration:none}b,a:hover,button:hover{color:#ff5245}i{display:inline-block;width:12px;height:12px;box-shadow:4px 4px #ff493b;border:1px solid;margin-right:15px}section{position:absolute;left:5%;top:24%;width:34%;pointer-events:none}h1{font-size:min(8.6vw,16vh);line-height:1.06;letter-spacing:-.06em;margin:0 0 10px}h2{font-size:clamp(22px,2.6vw,54px);font-weight:400;letter-spacing:-.04em;margin:0}p{white-space:pre-line;font-size:clamp(17px,1.52vw,30px);line-height:1.8;margin:5vh 0 0}aside{position:absolute;left:5%;width:31%;bottom:17%;font-size:14px}small{font-size:14px;color:#bbb}input{display:block;width:100%;margin:5px 0 0;appearance:none;height:38px;cursor:ew-resize;touch-action:none;background:linear-gradient(#aaa,#aaa) center/100% 1px no-repeat}input::-webkit-slider-thumb{appearance:none;width:34px;height:22px;background:#ff483c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M11 8l-4 4 4 4m14-8 4 4-4 4M7 12h22' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E")}input::-moz-range-thumb{background:#ff483c;width:34px;height:22px;border:0}footer a:last-child{font:17px Arial}figure{position:absolute;right:3%;top:14%;width:58%;height:70%;margin:0;display:grid;place-items:center;cursor:grab}figure:active{cursor:grabbing}canvas{width:100%;height:100%;position:absolute}.book{width:min(54vw,85vh);aspect-ratio:2.07/1.46;position:relative;perspective:1400px}.leaf{background:black;position:absolute;top:0;width:50%;height:100%;transform-origin:right;border:1px solid #777;box-shadow:-3px 3px #a1a09b,-6px 6px #555;overflow:hidden}.leaf+div{right:0;transform-origin:left;box-shadow:3px 3px #a1a09b,6px 6px #555}.leaf img{width:100%;height:100%;display:block;pointer-events:none}.leaf:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff1,transparent 16%,transparent 89%,#0009)}.leaf+div:after{transform:scaleX(-1)}.gap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:clamp(18px,2vw,40px) serif;color:#ff594a;letter-spacing:.15em;opacity:0}.gap em{font:14px monospace;color:white;margin-top:1em}
+@media(max-aspect-ratio:1/1){header{top:2.6%;padding-bottom:8px}footer{bottom:2.6%;padding-top:9px}header span:nth-child(2){display:none}section{width:90%;top:12%}h1{font-size:min(15vw,8vh);display:inline-block;margin-right:14px}h2{font-size:4vw;display:inline-block}p{margin:0;line-height:1.55;font-size:16px}figure{width:96%;right:2%;top:29%;height:45%}.book{width:min(84vw,54vh)}aside{width:90%;bottom:12%}footer a:last-child{font-size:15px}}
+h1{font-size:min(6.7vw,11vh);text-wrap:balance}h2{font-size:min(2vw,3.5vh);text-wrap:balance}@media(max-aspect-ratio:1/1){h1{font-size:min(9.6vw,5vh);display:block;margin:0 0 4px}h2{font-size:min(4vw,2vh);display:block}p{font-size:min(4vw,2.2vh)}}</style>
+<main><header><a href="/prologue/"><i></i>隔着一层</a><span>ONE LAYER APART</span><button id="audio" aria-pressed="false">▥　声音关</button></header>
+<section><h1>无法对齐的两个地方</h1><h2>TWO PLACES THAT NEVER ALIGN</h2><p></p></section>
+<figure aria-label="由细线牵连的蓝木椅"><canvas></canvas></figure>
+<aside><div class="r">此处<small>←　拖动拼合木椅　→</small>彼处</div><input type="range" min="0" max="100" value="0" aria-label="拼合木椅"></aside>
+<footer><a href="/waves.html">阅读全书 ↗</a><button id="reset">↺ 重来</button><a href="/epilogue/">尾声 · 合不上　<b>→</b></a></footer></main>
+<script>
+const $=s=>document.querySelector(s),bar=$('input'),stage=$('figure'),end=false;
+let x=0,target=0,ac,sound=false,drag,frame=0;
+function note(){if(!sound)return;let o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.frequency.value=(end?330:180)*Math.pow(2,(end?-1:1)*target);v.gain.setValueAtTime(.045,t);v.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(v).connect(ac.destination);o.start();o.stop(t+.6)}
+$('#audio').onclick=function(){ac??=new AudioContext();ac.resume();sound=!sound;this.textContent='▥　声音'+(sound?'开':'关');this.setAttribute('aria-pressed',sound);note()}
+function animate(){x+=.17*(target-x);if(Math.abs(x-target)<.001)x=target;render();frame=x===target?0:requestAnimationFrame(animate)}
+function go(n){n=Math.max(0,Math.min(1,n));if(Math.floor(n*10)!=Math.floor(target*10))note();target=n;bar.value=n*100;if(!frame)frame=requestAnimationFrame(animate)}
+bar.oninput=()=>go(bar.value/100);$('#reset').onclick=()=>go(0);
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag=[e.clientX,target,e.clientX<stage.getBoundingClientRect().left+stage.clientWidth/2?1:-1]};
+stage.onpointermove=e=>{if(drag)go(drag[1]+drag[2]*(e.clientX-drag[0])/(stage.clientWidth*.36))};
+stage.onlostpointercapture=()=>drag=null;
+const cv=$('canvas'),g=cv.getContext('2d'),pieces=[];
+for(const [i,page] of [29,30].entries()){
+ let im=new Image();im.onload=()=>{
+ const c=document.createElement('canvas');c.width=i?292:514;c.height=i?1455:1384;
+ let t=c.getContext('2d');t.drawImage(im,i?145:634,i?212:217,c.width,c.height,0,0,c.width,c.height);
+ const a=t.getImageData(0,0,c.width,c.height),d=a.data;
+ for(let j=0;j<d.length;j+=4){let r=d[j],v=d[j+1],b=d[j+2],y=(j/4/c.width)|0,u=(j/4)%c.width;
+ if(i){if((u<224&&y>620&&y<760)||(u<225&&y>940&&y<1080)||Math.max(r,v,b)<33||((y<615||y>620)&&Math.max(r,v,b)-Math.min(r,v,b)<12&&Math.max(r,v,b)>130))d[j+3]=0}
+ else{if(y>1130&&u<158||y>1140&&u>220||y>552&&y<618&&u>280||r>225&&v>225&&b>225||Math.max(r,v,b)-Math.min(r,v,b)<10)d[j+3]=0}
+ }
+ t.putImageData(a,0,0);pieces[i]=c;render()
+ };im.src='/ola26-6f18/p'+page+'.jpg'
+}
+function render(){
+ $('p').textContent=x<.24?'人在广州的街道上行走。':x<.52?'一句熟悉的方言，\n把湛江带到了耳边。':x<.87?'两个地方都是真实的。':'只是无法完全对齐。';
+ let w=cv.clientWidth,h=cv.clientHeight;cv.width=w*2;cv.height=h*2;
+ let s=Math.min(w/1770,h/1560),gap=720*(1-x)+14,dy=110*(1-x)-21;
+ g.scale(2*s,2*s);g.translate(w/s/2+111,h/s/2-713);g.lineWidth=1.2/s;g.strokeStyle='#e8e5d6';
+ for(let i=0;i<16;i++){let y=[82,105,154,246,298,430,492,539,632,693,738,824,877,915,1088,1139][i];g.beginPath();g.moveTo(-gap/2-12,y);g.quadraticCurveTo(0,y+dy*.5+gap*(.14+.12*Math.sin(i*7+x*4)),gap/2+10,y+dy+y*.05);g.stroke()}
+ if(pieces[0])g.drawImage(pieces[0],-gap/2-514,0);
+ if(pieces[1])g.drawImage(pieces[1],gap/2,dy);
+ g.fillStyle='#ff4536';g.fillRect(-gap/2-6,78,13,13);g.fillRect(gap/2,80+dy,13,13)
+}
+
+render();window.onresize=render;
+</script></html>

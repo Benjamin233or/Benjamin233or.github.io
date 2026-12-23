@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>隔着一层 · 合不上</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080808;color:#f7f4eb;font:16px Arial,"PingFang SC",sans-serif}main{height:100svh;min-height:560px;position:relative;overflow:hidden;user-select:none;touch-action:pan-y}header,footer,.r{display:flex;align-items:center;justify-content:space-between}header,footer{position:absolute;left:5%;width:90%;font:14px monospace;z-index:4}header{top:4%;border-bottom:1px solid #444;padding-bottom:16px}footer{bottom:4%;border-top:1px solid #444;padding-top:16px}button,a{font:inherit;color:inherit;background:none;border:none;padding:6px 0;cursor:pointer;text-decoration:none}b,a:hover,button:hover{color:#ff5245}i{display:inline-block;width:12px;height:12px;box-shadow:4px 4px #ff493b;border:1px solid;margin-right:15px}section{position:absolute;left:5%;top:24%;width:34%;pointer-events:none}h1{font-size:min(8.6vw,16vh);line-height:1.06;letter-spacing:-.06em;margin:0 0 10px}h2{font-size:clamp(22px,2.6vw,54px);font-weight:400;letter-spacing:-.04em;margin:0}p{white-space:pre-line;font-size:clamp(17px,1.52vw,30px);line-height:1.8;margin:5vh 0 0}aside{position:absolute;left:5%;width:31%;bottom:17%;font-size:14px}small{font-size:14px;color:#bbb}input{display:block;width:100%;margin:5px 0 0;appearance:none;height:38px;cursor:ew-resize;touch-action:none;background:linear-gradient(#aaa,#aaa) center/100% 1px no-repeat}input::-webkit-slider-thumb{appearance:none;width:34px;height:22px;background:#ff483c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M11 8l-4 4 4 4m14-8 4 4-4 4M7 12h22' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E")}input::-moz-range-thumb{background:#ff483c;width:34px;height:22px;border:0}footer a:last-child{font:17px Arial}figure{position:absolute;right:3%;top:14%;width:58%;height:70%;margin:0;display:grid;place-items:center;cursor:grab}figure:active{cursor:grabbing}canvas{width:100%;height:100%;position:absolute}.book{width:min(54vw,85vh);aspect-ratio:2.07/1.46;position:relative;perspective:1400px}.leaf{background:black;position:absolute;top:0;width:50%;height:100%;transform-origin:right;border:1px solid #777;box-shadow:-3px 3px #a1a09b,-6px 6px #555;overflow:hidden}.leaf+div{right:0;transform-origin:left;box-shadow:3px 3px #a1a09b,6px 6px #555}.leaf img{width:100%;height:100%;display:block;pointer-events:none}.leaf:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff1,transparent 16%,transparent 89%,#0009)}.leaf+div:after{transform:scaleX(-1)}.gap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:clamp(18px,2vw,40px) serif;color:#ff594a;letter-spacing:.15em;opacity:0}.gap em{font:14px monospace;color:white;margin-top:1em}
+@media(max-aspect-ratio:1/1){header{top:2.6%;padding-bottom:8px}footer{bottom:2.6%;padding-top:9px}header span:nth-child(2){display:none}section{width:90%;top:12%}h1{font-size:min(15vw,8vh);display:inline-block;margin-right:14px}h2{font-size:4vw;display:inline-block}p{margin:0;line-height:1.55;font-size:16px}figure{width:96%;right:2%;top:29%;height:45%}.book{width:min(84vw,54vh)}aside{width:90%;bottom:12%}footer a:last-child{font-size:15px}}
+@media(max-aspect-ratio:1/1){.gap{font-size:min(4vw,18px)}}</style>
+<main><header><a href="/prologue/"><i></i>隔着一层</a><span>ONE LAYER APART</span><button id="audio" aria-pressed="false">▥　声音关</button></header>
+<section><h1>合不上</h1><h2>UNRESOLVED</h2><p></p></section>
+<figure aria-label="可合拢的尾声跨页"><div class="book"><div class="gap">下次……</div><div class="leaf"><img src="/ola26-6f18/p31.jpg" alt="家中旧物与老屋"></div><div class="leaf"><img src="/ola26-6f18/p32.jpg" alt="老屋的框架与空地"></div></div></figure>
+<aside><div class="r">展开<small>←　拖动合上书页　→</small>合上</div><input type="range" min="0" max="100" value="0" aria-label="合上书页"></aside>
+<footer><a href="/waves.html">阅读全书 ↗</a><button id="reset">↺ 重来</button><a href="/prologue/">回到扉页　<b>→</b></a></footer></main>
+<script>
+const $=s=>document.querySelector(s),bar=$('input'),stage=$('figure'),end=true;
+let x=0,target=0,ac,sound=false,drag,frame=0;
+function note(){if(!sound)return;let o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.frequency.value=(end?330:180)*Math.pow(2,(end?-1:1)*target);v.gain.setValueAtTime(.045,t);v.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(v).connect(ac.destination);o.start();o.stop(t+.6)}
+$('#audio').onclick=function(){ac??=new AudioContext();ac.resume();sound=!sound;this.textContent='▥　声音'+(sound?'开':'关');this.setAttribute('aria-pressed',sound);note()}
+function animate(){x+=.17*(target-x);if(Math.abs(x-target)<.001)x=target;render();frame=x===target?0:requestAnimationFrame(animate)}
+function go(n){n=Math.max(0,Math.min(1,n));if(Math.floor(n*10)!=Math.floor(target*10))note();target=n;bar.value=n*100;if(!frame)frame=requestAnimationFrame(animate)}
+bar.oninput=()=>go(bar.value/100);$('#reset').onclick=()=>go(0);
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag=[e.clientX,target,e.clientX<stage.getBoundingClientRect().left+stage.clientWidth/2?1:-1]};
+stage.onpointermove=e=>{if(drag)go(drag[1]+drag[2]*(e.clientX-drag[0])/(stage.clientWidth*.36))};
+stage.onlostpointercapture=()=>drag=null;
+function render(){
+ const a=x*87,offset=x*x*24;
+ document.querySelectorAll('.leaf').forEach((el,i)=>el.style.transform='translateX('+((i?1:-1)*offset)+'%) rotateY('+((i?-1:1)*a)+'deg)');
+ $('.gap').style.opacity=Math.max(0,(x-.82)/.18);
+ $('p').textContent=x<.25?'离开不是故事的结束。\n返回也不是。':x<.52?'也许下一次回来，\n三楼终于装上了窗户。':x<.8?'也许那张熟悉的桌子旁，\n又少了一个人。':'母亲又问，\n“下次什么时候回来？”'
+}
+
+render();window.onresize=render;
+</script></html>
