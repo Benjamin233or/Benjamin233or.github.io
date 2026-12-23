@@ -5,7 +5,7 @@
 @media(max-height:690px) and (min-aspect-ratio:1/1){section{top:21%}p{margin-top:3vh}}
 </style>
 <main><header><div><i></i>扉页　/　00</div><small>湛江　↔　广州</small><button id="sound" aria-pressed="false"><svg viewBox="0 0 24 20"><path stroke="currentColor" stroke-width="2" d="M2 8v4m5-8v12m5-15v18m5-14v10m5-7v4"/></svg>声音关</button></header>
-<canvas role="img" aria-label="湛江老屋随拖动逐块散开"></canvas>
+<canvas role="img" aria-label="红塑料凳和红白蓝编织袋留在前景，身后的湛江老屋随拖动逐块散开"></canvas>
 <section><h1 aria-label="隔着一层"><svg id="logo" viewBox="0 0 82 16"></svg></h1><h2>ONE LAYER APART</h2><p id="line">“那你什么时候回家？”</p></section>
 <aside><div class="row">湛江<span>←　左右拖动　→</span>广州</div><input id="slide" type="range" min="0" max="100" value="0" aria-label="在湛江和广州之间移动"></aside>
 <footer>P·Orlando <a href="/waves.html">翻开书页<span>↗</span></a></footer></main>
@@ -17,7 +17,7 @@ let dots=[],audio,on=false,x=0,goal=0,W,H,S,L,T;
 const clamp=v=>Math.max(0,Math.min(1,v));
 function sample(){
  const c=ctx.canvas,dpr=Math.min(devicePixelRatio,2);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
- S=Math.min(W*.68/600,H*.96/840);L=W*.46-300*S;T=(H-840*S)/2;
+ S=Math.min(W*.66/600,H*.91/840);L=W*.54-300*S;T=(H-904*S)/2;
  const tmp=document.createElement('canvas');tmp.width=600;tmp.height=840;let g=tmp.getContext('2d');g.drawImage(pic,72,940,600,840,0,0,600,840);
  let data=g.getImageData(0,0,600,840).data;dots=[];let seed=2327;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  function tile(a,b,s){
@@ -47,10 +47,21 @@ function draw(){
  else ctx.fillRect(u,v,z,z)
  }
  ctx.globalCompositeOperation='source-over';
+ if(objects.naturalWidth){
+ ctx.save();
+ const scale=Math.min(H*.38/630,W*.44/858);
+ ctx.translate(Math.max(W*.018-55*scale,L+277*S-914*scale),T+896*S-630*scale);
+ ctx.scale(scale,scale);
+ ctx.clip(mask,'evenodd');
+ ctx.drawImage(objects,0,1220,930,630,0,0,930,630);
+ ctx.restore();
+ }
  let msg=x<.16?'“那你什么时候回家？”':x<.38?'电话那头，碗筷碰了一下。':x<.56?'两个地方，都叫家。':x<.78?'广州，晚上十一点。':'“妈，我到家了。”';
  if($('#line').textContent!==msg)$('#line').textContent=msg;
  logo.children[2].setAttribute('transform','translate(42 '+(x*3)+')')
 }
+const objects=new Image(),mask=new Path2D('M55 546V496H72V259H89V107H106V73H123V56H157V40H224V23H376V40H478V56H495V73H512V141H529V354H563V343H665V331H822V343H867V354H901V365H913V523H901V630H462V478H427V495H410V613H393V630H259V512H242V495H208V478H157V461H123V445H106V478H89V546Z M123 327V174H140V157H157V174H224V191H242V276H208V293H174V310H140V327Z M376 208H393V174H444V157H478V310H461V293H393V276H376Z M140 360H174V343H242V411H190V394H140Z M242 411H258V428H242Z M393 343H444V360H461V394H427V411H393Z');
+objects.onload=()=>{if(S)draw()};objects.src='/ola26-6f18/p4.jpg';
 pic.onload=()=>{sample();window.onresize=sample};pic.src='/ola26-6f18/p31.jpg';
 function tick(){if(Math.abs(goal-x)>0){x=Math.abs(goal-x)<.002?goal:x+(goal-x)*.19;draw()}requestAnimationFrame(tick)}tick();
 function ping(){if(!on)return;let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=[220,277,330,415,494,554][Math.floor(goal*5)];g.gain.setValueAtTime(.037,t);g.gain.exponentialRampToValueAtTime(.0001,t+.48);o.connect(g).connect(audio.destination);o.start();o.stop(t+.5)}
